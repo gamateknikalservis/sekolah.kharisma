@@ -270,8 +270,8 @@ export function PublicHome({
             <div className="lg:col-span-5 min-h-[240px] bg-[#E9F2EE]">
               <ResilientImage
                 src={CORE_PILLARS[3].image}
-                alt="Pameran proyek kewirausahaan Bumi Karya siswa Kharisma"
-                className="w-full h-full object-cover"
+                alt="Kebersamaan guru dan siswa Kharisma Kudus dalam kegiatan sekolah"
+                className="w-full h-full object-cover object-top"
               />
             </div>
           </article>
