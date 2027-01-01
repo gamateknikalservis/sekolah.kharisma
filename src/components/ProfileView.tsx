@@ -1,6 +1,7 @@
-import { ArrowRight } from 'lucide-react';
-import { FACILITIES, SCHOOL_IMAGES, SCHOOL_INFO } from '../data/content';
+import { ArrowRight, FileText } from 'lucide-react';
+import { FACILITIES, FOUNDATION_INFO, SCHOOL_IMAGES, SCHOOL_INFO } from '../data/content';
 import type { MainView } from '../types';
+import { InstagramIcon } from './InstagramIcon';
 import { ResilientImage } from './ResilientImage';
 
 interface ProfileViewProps {
@@ -50,37 +51,109 @@ export function ProfileView({ onNavigate, onOpenPpdb }: ProfileViewProps) {
         </div>
       </section>
 
-      {/* Visi & Misi */}
+      {/* Naungan Yayasan As'ariyah */}
       <section className="bg-white border-y border-[#E1E6DF]">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-[#0F5238] mb-2">Visi Utama</p>
-            <h2 className="font-display text-3xl font-semibold text-[#14211B] leading-tight mb-4">
-              {SCHOOL_INFO.tagline}
-            </h2>
-            <p className="text-[15px] text-[#526059] leading-relaxed">
-              Membentuk generasi Qur’ani yang mampu memimpin dunia dengan ilmu pengetahuan, iman,
-              akhlak mulia, kemampuan komunikasi dwibahasa, dan kontribusi nyata bagi sesama.
-            </p>
-            <div className="mt-6 pt-6 border-t border-[#E1E6DF] text-sm text-[#526059] space-y-1 tabular-nums">
-              <p>NPSN: {SCHOOL_INFO.npsn}</p>
-              <p>Status: Swasta Terakreditasi A</p>
-              <p>Alamat: {SCHOOL_INFO.address}</p>
+        <div className="max-w-[1280px] mx-auto px-5 md:px-8 py-16 md:py-20 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-4 flex flex-col items-start">
+              <div className="w-32 h-32 md:w-36 md:h-36 p-2 bg-white border border-[#E1E6DF] rounded-xl mb-5 flex items-center justify-center">
+                <img
+                  src={FOUNDATION_INFO.logo}
+                  alt="Logo resmi Yayasan As'ariyah"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <p className="text-sm font-medium text-[#0F5238] mb-1">Lembaga Penaung</p>
+              <h2 className="font-display text-3xl font-semibold text-[#14211B] leading-tight mb-3">
+                {FOUNDATION_INFO.name}
+              </h2>
+              <p className="text-sm text-[#526059] leading-relaxed mb-5">
+                Menaungi seluruh lembaga pendidikan PAUD, TK, dan SDIT Kharisma serta Pondok
+                Pesantren Tahfidz As’ariyah.
+              </p>
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 w-full">
+                <a
+                  href={FOUNDATION_INFO.profilePdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 text-sm font-medium text-[#0F5238] border border-[#0F5238] rounded-md hover:bg-[#E9F2EE] transition-colors"
+                >
+                  <FileText className="w-4 h-4 shrink-0" />
+                  <span>Lihat Profil Yayasan (PDF)</span>
+                </a>
+                <a
+                  href={FOUNDATION_INFO.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center sm:justify-start gap-2 px-4 py-2.5 text-sm font-medium text-[#14211B] border border-[#CBD3C8] rounded-md hover:border-[#0F5238] hover:text-[#0F5238] transition-colors"
+                >
+                  <InstagramIcon className="w-4 h-4 shrink-0 text-[#0F5238]" />
+                  <span>Dokumentasi &amp; Foto ({FOUNDATION_INFO.instagramHandle})</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 space-y-8">
+              <div>
+                <p className="text-sm font-medium text-[#0F5238] mb-2">Visi Yayasan As’ariyah</p>
+                <blockquote className="font-display text-2xl font-semibold text-[#14211B] leading-snug">
+                  “{FOUNDATION_INFO.vision}”
+                </blockquote>
+              </div>
+
+              <div>
+                <p className="text-sm font-medium text-[#0F5238] mb-3">Misi &amp; Arah Pendidikan</p>
+                <div className="divide-y divide-[#E1E6DF] border-t border-[#E1E6DF]">
+                  {MISSIONS.map((mission, idx) => (
+                    <div key={mission} className="py-4 flex items-start gap-5">
+                      <span className="font-mono text-sm text-[#0F5238] shrink-0 mt-0.5 tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <p className="text-[15px] text-[#14211B] leading-relaxed">{mission}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t border-[#E1E6DF]">
+                <div>
+                  <h3 className="text-sm font-semibold text-[#14211B] mb-3">
+                    Lembaga yang Dinaungi
+                  </h3>
+                  <ul className="space-y-2.5 text-sm">
+                    {FOUNDATION_INFO.institutions.map((inst) => (
+                      <li key={inst.name}>
+                        <div className="font-medium text-[#14211B]">
+                          {inst.name}{' '}
+                          <span className="text-xs font-normal text-[#0F5238]">· {inst.label}</span>
+                        </div>
+                        <div className="text-xs text-[#526059]">{inst.location}</div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="text-sm font-semibold text-[#14211B] mb-3">
+                    Legalitas &amp; Riwayat Akta Notaris
+                  </h3>
+                  <ul className="space-y-2.5 text-sm">
+                    {FOUNDATION_INFO.deeds.map((deed) => (
+                      <li key={deed.year}>
+                        <div className="font-medium text-[#14211B] tabular-nums">{deed.title}</div>
+                        <div className="text-xs text-[#526059]">{deed.notary}</div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <p className="text-sm font-medium text-[#0F5238] mb-4">Misi &amp; Arah Pendidikan</p>
-            <div className="divide-y divide-[#E1E6DF] border-t border-[#E1E6DF]">
-              {MISSIONS.map((mission, idx) => (
-                <div key={mission} className="py-5 flex items-start gap-5">
-                  <span className="font-mono text-sm text-[#0F5238] shrink-0 mt-0.5 tabular-nums">
-                    0{idx + 1}
-                  </span>
-                  <p className="text-[15px] text-[#14211B] leading-relaxed">{mission}</p>
-                </div>
-              ))}
-            </div>
+          <div className="pt-6 border-t border-[#E1E6DF] flex flex-wrap gap-x-8 gap-y-2 text-xs text-[#526059] tabular-nums">
+            <span>NPSN: {SCHOOL_INFO.npsn}</span>
+            <span>Status: Swasta Terakreditasi A</span>
+            <span>Alamat: {SCHOOL_INFO.address}</span>
           </div>
         </div>
       </section>

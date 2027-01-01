@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
-import { NEWS_ARTICLES } from '../data/content';
+import { FOUNDATION_INFO, NEWS_ARTICLES } from '../data/content';
 import type { NewsArticle } from '../types';
+import { InstagramIcon } from './InstagramIcon';
 import { ResilientImage } from './ResilientImage';
 
 interface NewsViewProps {
@@ -95,6 +96,32 @@ export function NewsView({ initialArticleId, onClearInitial }: NewsViewProps) {
               </div>
             </button>
           ))}
+        </div>
+
+        <div className="mt-12 bg-white border border-[#E1E6DF] rounded-xl p-6 md:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="w-11 h-11 rounded-lg bg-[#E9F2EE] text-[#0F5238] flex items-center justify-center shrink-0">
+              <InstagramIcon className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="font-display text-xl font-semibold text-[#14211B]">
+                Dokumentasi &amp; Galeri Foto Kegiatan
+              </h2>
+              <p className="text-sm text-[#526059]">
+                Lihat arsip foto kegiatan PAUD, TK, dan SDIT Kharisma di Instagram resmi{' '}
+                {FOUNDATION_INFO.name}.
+              </p>
+            </div>
+          </div>
+          <a
+            href={FOUNDATION_INFO.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#0F5238] rounded-md hover:bg-[#0B3F2B] transition-colors whitespace-nowrap shrink-0"
+          >
+            <InstagramIcon className="w-4 h-4" />
+            <span>Buka {FOUNDATION_INFO.instagramHandle}</span>
+          </a>
         </div>
       </section>
 

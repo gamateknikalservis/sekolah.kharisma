@@ -5,7 +5,7 @@ export const SCHOOL_IMAGES = {
   tahfizh: '/src/assets/images/program_tahfizh_1798813951546.jpg',
   scienceGlobal: '/src/assets/images/program_science_global_1798813951834.jpg',
   entrepreneurship: '/src/assets/images/program_entrepreneurship_1798813952505.jpg',
-  headmaster: '/src/assets/images/headmaster_portrait_1798813951750.jpg',
+  headmaster: '/src/assets/images/headmaster_portrait_updated_1798816412351.jpg',
 } as const;
 
 export const SCHOOL_INFO = {
@@ -26,6 +26,80 @@ export const SCHOOL_INFO = {
     bio: 'Berpengalaman lebih dari 18 tahun dalam manajemen pendidikan Islam terpadu dan pengembangan kurikulum bilingual di Jawa Tengah.',
   },
 };
+
+export const FOUNDATION_INFO = {
+  name: 'Yayasan As’ariyah',
+  logo: '/assets/aistudio/Logo_Yayasan_Asariyah_3_9d1a9c1b.jpg',
+  profilePdf: '/assets/aistudio/Profile_Yayasan_Asariyah_4a125059.pdf',
+  instagram: 'https://www.instagram.com/yas_asariyah?exln=MW42Y3J5N3RlbnVhdA%3D%3D',
+  instagramHandle: '@yas_asariyah',
+  vision:
+    'Membentuk generasi sholih, sholihah, Hafidz, Hafidzoh, kreatif, terampil, dan mandiri.',
+  missions: [
+    'Menyelenggarakan pembelajaran yang aktif, kreatif, menyenangkan, dan Islami.',
+    'Mengembangkan semua potensi anak didik sejak dini.',
+    'Memberikan pembelajaran dengan berbagai pendekatan.',
+  ],
+  deeds: [
+    {
+      year: '1984',
+      title: 'Akta Notaris No. 8 · 5 April 1984',
+      notary: 'Mohammad Dahlan Kosim, SH — Jepara',
+    },
+    {
+      year: '2015',
+      title: 'Akta Pendirian No. 44 · 14 April 2015',
+      notary: 'Aris Widhihidayat, SH — Jepara',
+    },
+    {
+      year: '2019',
+      title: 'Akta Perubahan No. 49 · 12 Oktober 2019',
+      notary: 'Aris Widhihidayat, SH — Jepara',
+    },
+  ],
+  institutions: [
+    {
+      label: 'PAUD & TK',
+      name: 'TPA, PAUD & TK Tahfidz Kharisma Kids',
+      location: 'Tunggul Pandean, Nalumsari, Jepara',
+    },
+    {
+      label: 'PAUD',
+      name: 'PAUD Tahfidz Kharisma Kids 2',
+      location: 'Karangrandu, Jepara',
+    },
+    {
+      label: 'SDIT',
+      name: 'SD Islam Tahfidz (SDIT) Kharisma',
+      location: 'Papringan, Kudus',
+    },
+    {
+      label: 'Pesantren',
+      name: 'Pondok Pesantren Tahfidz As’ariyah',
+      location: 'Kudus, Jawa Tengah',
+    },
+  ],
+  featuredPrograms: {
+    kegiatan: [
+      'Inspirasi pagi',
+      'Hafalan surah Al-Qur’an Juz 30',
+      'Shalat Dhuha berjamaah',
+      'Shalat Dzuhur berjamaah',
+    ],
+    harian: [
+      'KBM sesuai tema',
+      'Hafalan Asmaul Husna & hadits',
+      'Hafalan doa harian & Qiro’ati',
+      'Pengenalan calistung',
+    ],
+    bulanan: [
+      'Polisi sahabat anak',
+      'Pemeriksaan kesehatan',
+      'Cooking class & out class',
+    ],
+    semesteran: ['Parenting wali murid'],
+  },
+} as const;
 
 export interface PillarItem {
   number: string;

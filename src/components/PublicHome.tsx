@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import {
   CORE_PILLARS,
+  FOUNDATION_INFO,
   JENJANG_PROGRAMS,
   NEWS_ARTICLES,
   SCHOOL_IMAGES,
@@ -10,6 +11,7 @@ import {
 } from '../data/content';
 import type { Jenjang, MainView } from '../types';
 import { formatRupiah } from '../utils/format';
+import { InstagramIcon } from './InstagramIcon';
 import { ResilientImage } from './ResilientImage';
 
 interface PublicHomeProps {
@@ -119,6 +121,36 @@ export function PublicHome({
               {ppdbCount} pendaftar baru di antrean PPDB
             </p>
           </div>
+        </div>
+
+        {/* Naungan Yayasan As'ariyah */}
+        <div className="mt-6 bg-white border border-[#E1E6DF] rounded-xl p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex items-center gap-5">
+            <img
+              src={FOUNDATION_INFO.logo}
+              alt="Logo Yayasan As'ariyah"
+              className="w-16 h-16 md:w-20 md:h-20 object-contain shrink-0 rounded-lg bg-white"
+            />
+            <div>
+              <p className="text-xs font-medium text-[#0F5238]">
+                Di Bawah Naungan {FOUNDATION_INFO.name}
+              </p>
+              <h2 className="font-display text-xl md:text-2xl font-semibold text-[#14211B] mt-0.5">
+                Menaungi seluruh lembaga PAUD, TK, dan SDIT Kharisma
+              </h2>
+              <p className="text-xs md:text-sm text-[#526059] mt-1 leading-relaxed">
+                Akta Notaris sejak 1984 · {FOUNDATION_INFO.vision}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('profil')}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0F5238] hover:text-[#0B3F2B] whitespace-nowrap shrink-0 self-start md:self-center cursor-pointer"
+          >
+            <span>Profil yayasan</span>
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       </section>
 
@@ -433,14 +465,25 @@ export function PublicHome({
                 Berita &amp; agenda terbaru
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('berita')}
-              className="inline-flex items-center gap-1 text-sm font-medium text-[#0F5238] hover:text-[#0B3F2B] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Semua berita</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-5">
+              <a
+                href={FOUNDATION_INFO.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#14211B] hover:text-[#0F5238] whitespace-nowrap shrink-0"
+              >
+                <InstagramIcon className="w-4 h-4 text-[#0F5238]" />
+                <span>Dokumentasi {FOUNDATION_INFO.instagramHandle}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => onNavigate('berita')}
+                className="inline-flex items-center gap-1 text-sm font-medium text-[#0F5238] hover:text-[#0B3F2B] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Semua berita</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">

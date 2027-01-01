@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus, Printer } from 'lucide-react';
-import { SCHOOL_INFO } from '../../data/content';
+import { FOUNDATION_INFO, SCHOOL_INFO } from '../../data/content';
 import type { GradeRecord, SiakadRole, Student } from '../../types';
 import { calcFinalScore, getPredicate } from '../../utils/format';
 
@@ -102,14 +102,21 @@ export function SiakadAcademic({
       {/* Printable Report Card */}
       <div className="print-container bg-white border border-[#E1E6DF] rounded-xl p-6 md:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#E1E6DF]">
-          <div>
-            <p className="text-xs font-mono text-[#0F5238]">
-              Laporan Hasil Belajar · Semester Ganjil 2026/2027
-            </p>
-            <h2 className="font-display text-2xl font-semibold text-[#14211B] mt-1">
-              {SCHOOL_INFO.fullName}
-            </h2>
-            <p className="text-xs text-[#526059] mt-0.5">{SCHOOL_INFO.address}</p>
+          <div className="flex items-start gap-4">
+            <img
+              src={FOUNDATION_INFO.logo}
+              alt="Logo Yayasan As'ariyah"
+              className="w-14 h-14 object-contain shrink-0 bg-white rounded-md"
+            />
+            <div>
+              <p className="text-xs font-mono text-[#0F5238]">
+                {FOUNDATION_INFO.name} · Laporan Hasil Belajar Semester Ganjil 2026/2027
+              </p>
+              <h2 className="font-display text-2xl font-semibold text-[#14211B] mt-1">
+                {SCHOOL_INFO.fullName}
+              </h2>
+              <p className="text-xs text-[#526059] mt-0.5">{SCHOOL_INFO.address}</p>
+            </div>
           </div>
           <div className="text-sm sm:text-right tabular-nums">
             <div className="font-semibold text-[#14211B]">{student.name}</div>

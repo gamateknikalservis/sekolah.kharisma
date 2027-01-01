@@ -13,6 +13,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { FOUNDATION_INFO } from '../../data/content';
 import type {
   Announcement,
   AttendanceStatus,
@@ -103,9 +104,20 @@ export function SiakadPortal({
   const renderSidebarContent = () => (
     <div className="flex flex-col h-full">
       <div className="p-5 border-b border-[#E1E6DF]">
-        <div className="text-xs font-mono text-[#0F5238]">SIAKAD Kharisma</div>
-        <div className="font-display text-lg font-semibold text-[#14211B] mt-0.5">
-          Portal Akademik
+        <div className="flex items-center gap-3">
+          <img
+            src={FOUNDATION_INFO.logo}
+            alt="Logo Yayasan As'ariyah"
+            className="w-10 h-10 object-contain shrink-0 rounded-md bg-white"
+          />
+          <div className="min-w-0">
+            <div className="text-[11px] font-mono text-[#0F5238] truncate">
+              {FOUNDATION_INFO.name}
+            </div>
+            <div className="font-display text-lg font-semibold text-[#14211B] leading-tight">
+              Portal SIAKAD
+            </div>
+          </div>
         </div>
         <label className="block mt-4">
           <span className="text-[11px] font-medium text-[#738079]">Peran Akses</span>

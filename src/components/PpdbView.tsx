@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Printer, Search, ArrowRight } from 'lucide-react';
-import { JENJANG_PROGRAMS, SCHOOL_INFO } from '../data/content';
+import { FOUNDATION_INFO, JENJANG_PROGRAMS, SCHOOL_INFO } from '../data/content';
 import type { Jenjang, PpdbRegistration } from '../types';
 import { formatDateId, formatRupiah, generateRegCode } from '../utils/format';
 
@@ -194,17 +194,24 @@ export function PpdbView({
             {submittedReg ? (
               <div className="print-container bg-white border border-[#E1E6DF] rounded-2xl p-6 md:p-10 max-w-3xl mx-auto">
                 <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#E1E6DF]">
-                  <div>
-                    <p className="text-xs font-mono text-[#0F5238] mb-1">
-                      Bukti Pendaftaran Online · {SCHOOL_INFO.fullName}
-                    </p>
-                    <h2 className="font-display text-3xl font-semibold text-[#14211B]">
-                      Pendaftaran berhasil dicatat
-                    </h2>
-                    <p className="text-sm text-[#526059] mt-2">
-                      Simpan kode registrasi di bawah ini untuk memantau status seleksi dan jadwal
-                      observasi secara berkala.
-                    </p>
+                  <div className="flex items-start gap-4">
+                    <img
+                      src={FOUNDATION_INFO.logo}
+                      alt="Logo Yayasan As'ariyah"
+                      className="w-14 h-14 object-contain shrink-0 rounded-md bg-white"
+                    />
+                    <div>
+                      <p className="text-xs font-mono text-[#0F5238] mb-1">
+                        {FOUNDATION_INFO.name} · {SCHOOL_INFO.fullName}
+                      </p>
+                      <h2 className="font-display text-3xl font-semibold text-[#14211B]">
+                        Pendaftaran berhasil dicatat
+                      </h2>
+                      <p className="text-sm text-[#526059] mt-2">
+                        Simpan kode registrasi di bawah ini untuk memantau status seleksi dan jadwal
+                        observasi secara berkala.
+                      </p>
+                    </div>
                   </div>
                   <div className="w-11 h-11 rounded-full bg-[#E9F2EE] text-[#0F5238] flex items-center justify-center shrink-0">
                     <Check className="w-5 h-5" />
