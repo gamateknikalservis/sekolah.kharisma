@@ -2,7 +2,7 @@ import type { Jenjang, NewsArticle } from '../types';
 
 export const SCHOOL_IMAGES = {
   heroCampus: '/src/assets/images/kharisma_campus_clean_1798817367805.jpg',
-  tahfizh: '/src/assets/images/program_tahfizh_1798813951546.jpg',
+  tahfizh: '/src/assets/images/tahfizh_students_clean_1798817891228.jpg',
   scienceGlobal: '/assets/aistudio/image_ab8b3fe6.png',
   entrepreneurship: '/src/assets/images/program_entrepreneurship_1798813952505.jpg',
   headmaster: '/src/assets/images/headmaster_portrait_updated_1798816412351.jpg',
