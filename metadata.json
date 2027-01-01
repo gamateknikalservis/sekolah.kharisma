@@ -1,0 +1,6 @@
+{
+  "name": "Kharisma Qur'anic Global School",
+  "description": "Portal profil sekolah, pendaftaran peserta didik baru (PPDB) online, dan Sistem Informasi Akademik (SIAKAD) terintegrasi Kharisma Qur'anic Global School Kudus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
