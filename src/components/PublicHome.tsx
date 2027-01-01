@@ -209,11 +209,11 @@ export function PublicHome({
           {/* Pillar 02 & 03 stacked */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <article className="bg-white border border-[#E1E6DF] rounded-xl overflow-hidden flex-1 flex flex-col">
-              <div className="aspect-[16/10] overflow-hidden bg-[#E9F2EE]">
+              <div className="aspect-[4/3] overflow-hidden bg-[#F6FAF5]">
                 <ResilientImage
                   src={CORE_PILLARS[1].image}
-                  alt="Praktikum sains dan robotika siswa SD Islam Tahfizh Kharisma"
-                  className="w-full h-full object-cover"
+                  alt="Dokumentasi kegiatan Hari Santri SDIT Kharisma Kudus"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <div className="p-6 flex-1">
@@ -323,11 +323,15 @@ export function PublicHome({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div className="lg:col-span-5">
-              <div className="h-full min-h-[260px] rounded-xl overflow-hidden bg-[#E9F2EE]">
+              <div className="h-full min-h-[300px] rounded-xl overflow-hidden bg-[#F6FAF5] flex items-center justify-center">
                 <ResilientImage
                   src={activeProgram.image}
                   alt={activeProgram.name}
-                  className="w-full h-full object-cover"
+                  className={`w-full h-full ${
+                    activeProgram.image === SCHOOL_IMAGES.scienceGlobal
+                      ? 'object-contain max-h-[480px]'
+                      : 'object-cover'
+                  }`}
                 />
               </div>
             </div>

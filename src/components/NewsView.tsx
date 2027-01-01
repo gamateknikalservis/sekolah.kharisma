@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
-import { FOUNDATION_INFO, NEWS_ARTICLES } from '../data/content';
+import { FOUNDATION_INFO, NEWS_ARTICLES, SCHOOL_IMAGES } from '../data/content';
 import type { NewsArticle } from '../types';
 import { InstagramIcon } from './InstagramIcon';
 import { ResilientImage } from './ResilientImage';
@@ -71,11 +71,13 @@ export function NewsView({ initialArticleId, onClearInitial }: NewsViewProps) {
               onClick={() => setSelected(article)}
               className="text-left bg-white border border-[#E1E6DF] rounded-xl overflow-hidden group cursor-pointer flex flex-col"
             >
-              <div className="aspect-[16/9] overflow-hidden bg-[#E9F2EE]">
+              <div className="aspect-[16/9] overflow-hidden bg-[#F6FAF5] flex items-center justify-center">
                 <ResilientImage
                   src={article.image}
                   alt={article.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className={`w-full h-full transition-transform duration-300 group-hover:scale-[1.03] ${
+                    article.image === SCHOOL_IMAGES.scienceGlobal ? 'object-contain' : 'object-cover'
+                  }`}
                 />
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between">
@@ -134,11 +136,13 @@ export function NewsView({ initialArticleId, onClearInitial }: NewsViewProps) {
             className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[#E1E6DF]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="aspect-[16/9] relative bg-[#E9F2EE]">
+            <div className="aspect-[16/9] relative bg-[#F6FAF5] flex items-center justify-center">
               <ResilientImage
                 src={selected.image}
                 alt={selected.title}
-                className="w-full h-full object-cover"
+                className={`w-full h-full ${
+                  selected.image === SCHOOL_IMAGES.scienceGlobal ? 'object-contain' : 'object-cover'
+                }`}
               />
               <button
                 type="button"

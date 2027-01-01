@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { CORE_PILLARS, JENJANG_PROGRAMS } from '../data/content';
+import { CORE_PILLARS, JENJANG_PROGRAMS, SCHOOL_IMAGES } from '../data/content';
 import type { Jenjang } from '../types';
 import { formatRupiah } from '../utils/format';
 import { ResilientImage } from './ResilientImage';
@@ -36,11 +36,15 @@ export function ProgramsView({ onOpenPpdb }: ProgramsViewProps) {
               <div
                 className={`lg:col-span-5 ${index % 2 === 1 ? 'lg:order-2' : ''}`}
               >
-                <div className="h-full min-h-[260px] rounded-xl overflow-hidden bg-[#E9F2EE]">
+                <div className="h-full min-h-[280px] rounded-xl overflow-hidden bg-[#F6FAF5] flex items-center justify-center">
                   <ResilientImage
                     src={prog.image}
                     alt={prog.name}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${
+                      prog.image === SCHOOL_IMAGES.scienceGlobal
+                        ? 'object-contain max-h-[480px]'
+                        : 'object-cover'
+                    }`}
                   />
                 </div>
               </div>

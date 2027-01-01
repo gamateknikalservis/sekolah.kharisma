@@ -1,9 +1,9 @@
 import type { Jenjang, NewsArticle } from '../types';
 
 export const SCHOOL_IMAGES = {
-  heroCampus: '/src/assets/images/hero_kharisma_campus_1798813948712.jpg',
+  heroCampus: '/src/assets/images/kharisma_campus_clean_1798817367805.jpg',
   tahfizh: '/src/assets/images/program_tahfizh_1798813951546.jpg',
-  scienceGlobal: '/src/assets/images/program_science_global_1798813951834.jpg',
+  scienceGlobal: '/assets/aistudio/image_ab8b3fe6.png',
   entrepreneurship: '/src/assets/images/program_entrepreneurship_1798813952505.jpg',
   headmaster: '/src/assets/images/headmaster_portrait_updated_1798816412351.jpg',
 } as const;
@@ -19,7 +19,7 @@ export const SCHOOL_INFO = {
   academicYear: '2027/2028',
   npsn: '69984120',
   headmaster: {
-    name: 'Dr. H. Ahmad Fauzan, M.Pd.',
+    name: 'H. Ir. Sukron Makmun, S.T.',
     role: 'Direktur Pendidikan Kharisma',
     quote:
       'Kami meyakini bahwa Al-Qur’an dan penguasaan ilmu pengetahuan global bukan dua jalur yang terpisah. Di Kharisma, keduanya berjalan beriringan agar anak-anak tumbuh beriman kokoh, fasih berkomunikasi, dan siap memberi manfaat nyata bagi masyarakat.',

@@ -17,7 +17,7 @@ const MISSIONS = [
 ];
 
 const LEADERSHIP = [
-  { name: 'Dr. H. Ahmad Fauzan, M.Pd.', role: 'Direktur Pendidikan & Yayasan', focus: 'Strategi Kurikulum & Mutu Akademik' },
+  { name: 'H. Ir. Sukron Makmun, S.T.', role: 'Direktur Pendidikan & Yayasan', focus: 'Strategi Kurikulum & Mutu Akademik' },
   { name: 'Ustadz Luqman Hakim, Lc.', role: 'Koordinator Tahfizh & Diniyah', focus: 'Sanad Talaqqi & Evaluasi Hafalan' },
   { name: 'Ustadzah Nadia Rahma, S.Pd.', role: 'Kepala PAUD Islam Tahfizh', focus: 'Stimulasi Dini, Adab & Pengenalan Al-Qur’an' },
   { name: 'Ustadz Farhan Hidayat, S.Pd.', role: 'Kepala SD Islam Tahfizh', focus: 'Literasi, Numerasi & Bilingual' },
